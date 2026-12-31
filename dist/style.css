@@ -50,3 +50,32 @@ main{grid-template-columns:284px minmax(0,1fr) 302px}
 }
 .related-cases{display:flex;flex-direction:column;gap:4px;padding:4px 0 7px}.related-cases label{font-size:12px;color:var(--muted);font-weight:600}.related-cases select{width:100%;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);padding:7px 8px;font:inherit;font-size:13px}.mobile-turns{display:none}
 @media(max-width:620px){.mobile-turns{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px 10px}.mobile-face{font:700 16px ui-monospace,monospace;position:relative;padding:6px;border-bottom:3px solid var(--face);min-height:34px}}
+
+.feature-request {padding:4px 16px 20px;text-align:center;font-size:13px;line-height:1.6}
+.feature-request a {color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+
+/* Beginner lessons */
+#guide {margin:8px auto 0;width:90%}
+#coach {padding:10px 15px;background:var(--soft);font-size:13px;line-height:1.5}
+#hold,#feedback,#identify h3 {font-weight:700;color:var(--accent)}
+#target {font-size:12px;font-weight:600}
+.lesson-actions {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:7px 0 2px}
+.lesson-actions button {font-size:12px;padding:5px 10px;min-height:31px}
+.lesson-actions label,#identify label {font-size:12px;display:flex;align-items:center;gap:4px}
+#identify h3 {margin:10px 0 5px;font-size:14px}
+#gallery {display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:5px;margin:8px 0}
+#gallery button {font-size:12px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:6px}
+#gallery [aria-pressed=true] {background:var(--soft);border-color:var(--accent)}
+.lesson-net {display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:96px;margin:auto}
+.lesson-net .netface {padding:1px;gap:1px;grid-template-columns:repeat(3,1fr);border-radius:2px}
+#coach:not([hidden]) + .viewport {height:clamp(330px,40vh,460px)}
+.stage:has(#coach:not([hidden])) + .player .token {font-size:14px;padding:4px;min-height:28px;min-width:26px}
+@media(max-width:700px){
+ .lesson-actions label {font-size:11px}
+ #coach {padding:9px 10px}
+ .player-bottom,.player-top,.play-buttons {flex-wrap:wrap}
+}
+#coach:not([hidden]) + .viewport .stage-hint {left:58px}
+@media(max-width:620px){
+ #coach:not([hidden]) + .viewport .stage-hint {display:none}
+}

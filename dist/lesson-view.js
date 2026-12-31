@@ -1,8 +1,8 @@
 import {COLORS} from './model.js';
-import {at, centers, colorName, slotOf} from './orientation.js';
+import {colorName, centers} from './orientation.js';
 
 // Unfold all six faces so lower-layer sources remain visible.
-export function diagram(cube, ids = []) {
+export function diagram(cube) {
   const net = document.createElement('div');
   net.className = 'lesson-net';
   for (const face of 'ULFRBD') {
