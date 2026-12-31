@@ -10,8 +10,6 @@ Learn how to solve a Rubik’s Cube with animated 3D lessons, a step-by-step beg
 
 **[Open Cube Lab](https://masoud-mohajeri.github.io/cube-lab/)** · [Run locally](#run-locally) · [Developer guide](#developer-guide)
 
-[![GitHub Pages deployment](https://github.com/masoud-mohajeri/cube-lab/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/masoud-mohajeri/cube-lab/actions/workflows/pages.yml)
-
 **7 beginner lessons** · **26 practice cases** · **Zero runtime dependencies**
 
 </div>
@@ -83,7 +81,7 @@ Once downloaded, the app runs offline through the local server. Progress, favori
 
 ## Developer guide
 
-Start with [AGENTS.md](AGENTS.md) for repository instructions, orientation conventions and the case-generation strategy. The files in [dist/](dist/) are the editable source and the publishable site.
+Start with [AGENTS.md](AGENTS.md) for repository instructions, orientation conventions and the case-generation strategy. The editable source files are in [dist/](dist/).
 
 | Task | Entry points |
 | --- | --- |
@@ -97,12 +95,6 @@ Start with [AGENTS.md](AGENTS.md) for repository instructions, orientation conve
 | Review engine and lesson coverage | [cube.test.mjs](tests/cube.test.mjs) · [lessons.test.mjs](tests/lessons.test.mjs) |
 
 The engine supports multiple cube sizes. The interface and beginner validators target 3×3. The test command is `npm test`. Case tests check the advertised starting pattern, prerequisites, intermediate states and final goal.
-
-## GitHub Pages deployment
-
-Select **GitHub Actions** under **[Settings → Pages](https://github.com/masoud-mohajeri/cube-lab/settings/pages) → Build and deployment → Source** once.
-
-Every push to `main` triggers the [Pages workflow](.github/workflows/pages.yml), which publishes only `dist/`. To redeploy the current version, open [Actions → Deploy Cube Lab to GitHub Pages](https://github.com/masoud-mohajeri/cube-lab/actions/workflows/pages.yml) and choose **Run workflow** on `main`.
 
 ---
 

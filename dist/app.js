@@ -87,8 +87,8 @@ function showLesson(){
  const transition=session.example===flip;
  $('detailTag').textContent=(route?'GUIDED · ':'')+'STEP '+(lessons.indexOf(selected)+1)+' / 7 · UNDERSTAND';
  $('detailTitle').textContent=transition?'Flip the cube':selected.title;
- $('detailDescription').textContent=transition?flip.actions[0].instruction:selected.desc;
- $('detailWhen').textContent=transition?'Orbit changes the view only. Use x2 to move all three layers together.':selected.mistake;
+ $('detailDescription').textContent=transition?'Check the four side rows before you flip. Each should match its center. Your completed layer will become the base, leaving the unsolved layers where you can see them.\n\nHold the left and right centers between your hands. Roll the entire cube forward half a turn. The old back face comes to the front, yellow moves up and white moves down.':selected.desc;
+ $('detailWhen').textContent=transition?'Dragging the camera only changes your view. Choose Watch x2 or Turn cube x2 to move all three layers together.':selected.mistake;
  if(!route)gallery($('gallery'),selected.cases.map(a=>practice(selected,a,$('realistic').checked)),session.pending?.example||session.example,a=>chooseLesson(selected,a));
  const comparison=$('caseComparison');
  comparison.hidden=false;
