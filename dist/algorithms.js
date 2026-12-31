@@ -1,0 +1,48 @@
+// Short, independently practiceable cases. All start states are generated as the inverse of the formula.
+const item=(id,title,group,formula,desc,when,subtitle=group,extra={})=>({id,title,group,formula,desc,when,subtitle,...extra});
+export const lessons=[
+ item('cross','White cross','Beginner','F2','Build a cross around the white center on D. Each white edge must also match its adjacent side center. Use the other faces to bring a white edge to the upper layer, align its side color, then turn that side 180°.', 'This example moves an aligned edge from UF to DF. Repeat the same idea for the other three edges; there is no universal cross formula.','Place four white edges',{goal:'whiteCross'}),
+ item('corners','White corners','Beginner',"R U R' U'",'Locate a white corner and match its other two colors to their centers. Hold its target slot at the front-right-bottom. Repeat the right trigger, checking the corner after each repetition, until it is seated correctly. Keep the white cross on the bottom.','When the corner is above or around the front-right target slot. This example starts one trigger away from solved.','Complete the first layer',{goal:'firstLayer'}),
+ item('middle','Middle layer','Beginner',"U R U' R' U' F' U F",'Find a top-layer edge without yellow. Match its front color with the front center; use the right insertion if the other color matches the right center. For the left, select the mirrored insertion in the practice-pattern menu.','When the matching edge at UF belongs in FR. This practice case demonstrates the right insertion.','Insert middle-layer edges',{goal:'twoLayers'}),
+ item('yellowcross','Yellow cross','Beginner',"F R U R' U' F'",'Hold yellow on top. Aim only to orient the four upper edges; ignore corners. Align a line horizontally or an L at the back-left as appropriate. For a dot, repeat with the appropriate case setup.','Use for the line case, or as part of the L/dot progression. The supplied case isolates the move.','Orient last-layer edges',{goal:'yellowCross'}),
+ item('yellowface','Yellow face','Beginner',"R U R' U R U2 R'",'With the yellow cross complete, orient the upper corners. Sune is one common pattern. Turn U to align the top and side stickers with a case in the practice-pattern menu. The seven corner-orientation patterns together form two-look OLL.','Use the illustrated Sune case, with yellow corners arranged as in the before preview.','Orient the corners',{goal:'yellowFace'}),
+ item('position','Position corners','Beginner',"x R' U R' D2 R U' R' D2 R2 x'",'With yellow facing up, find corners whose side colors match their centers. This A-permutation cycles three corner positions while preserving orientation. The x turns rotate the entire cube and return it to its original hold.','Use the prepared three-corner cycle or its inverse. For a two-corner swap, select T or Y perm in the practice-pattern menu. Those also exchange edges, which will be handled in the next step.','Permute upper corners',{goal:'cornersPlaced'}),
+ item('finishedges','Finish edges','Beginner',"R U' R U R U R U' R' U' R2",'When the corners are placed and oriented, compare the top edge side colors with the side centers. If three edges need cycling, hold the correctly matched side in the orientation shown by the practice case. Use the inverse cycle for the other direction, or select H or Z perm for two exchanged edge pairs.','This U-permutation cycles three last-layer edges; it leaves the other pieces unchanged.','Finish the solve',{goal:'solved'})
+];
+export const library=[
+ ...lessons,
+ item('leftinsert','Left insertion','Beginner',"U' L' U L U F U' F'",'Insert an aligned top edge into the front-left middle slot.','Use when the edge belongs to the left of the front center.'),
+ item('righttrigger','Right trigger','Basics',"R U R' U'",'A four-move trigger. Observe the pieces that leave their slots and return.','Common building block in corner insertion and F2L.'),
+ item('lefttrigger','Left trigger','Basics',"L' U' L U",'Mirror of the right trigger.','Useful for symmetric left-side cases.'),
+ item('sledge','Sledgehammer','Basics',"R' F R F'",'A short trigger that moves pieces around the front-right corner.','Often used for F2L and orientation patterns.'),
+ item('hedge','Hedgeslammer','Basics',"F R' F' R",'The inverse of the sledgehammer.','Compare its effect with the sledgehammer.'),
+ item('f2l1','Right pair insertion','F2L',"U R U' R'",'Insert a connected corner-edge pair into the front-right slot.','Use for the matching paired case; load the exact setup to see the orientation.'),
+ item('f2l2','Left pair insertion','F2L',"U' L' U L",'Insert a connected pair into the front-left slot.','Use when the pair is aligned to the left slot.'),
+ item('f2l3','Right trigger setup','F2L',"R U R'",'Bring pieces together or insert a matching pair with a right trigger.','Use when pieces match the illustrated case.'),
+ item('f2l4','Separate and insert','F2L',"R U2 R' U' R U R'",'Move the upper corner and edge through a pairing sequence and insert into the right slot.','Use the exact case shown, holding the target at FR.'),
+ item('f2l5','White up pair','F2L',"U R U2 R' U R U' R'",'An example of pairing a corner and edge before insertion.','Use the prepared case to observe the pairing.'),
+ item('oll45','T-shape','OLL',"F R U R' U' F'",'Orient the yellow upper-layer stickers using a six-move trigger.','Use when the illustrated T-shaped case matches your top and side stickers.'),
+ item('oll27','Sune','OLL',"R U R' U R U2 R'",'Orient three last-layer corners while preserving the first two layers.','Use when the yellow corners match this case. Rotate U to align.'),
+ item('oll26','Anti-Sune','OLL',"R U2 R' U' R U' R'",'The inverse of Sune; orients the opposite corner pattern.','Use the opposite corner pattern shown, with the correct side orientation.'),
+ item('oll21','H case','OLL',"R U2 R' U' R U R' U' R U' R'",'Orient the four last-layer corners with the matching H case.','Use after yellow edges are oriented, with corners matching the preview.'),
+ item('oll22','Pi case','OLL',"R U2 R2 U' R2 U' R2 U2 R",'Orient the corners in the Pi case.','Align the side stickers with the before diagram.'),
+ item('oll23','Headlights','OLL',"R2 D R' U2 R D' R' U2 R'",'Orient corners in a headlights-style pattern.','Match the preview, including side stickers.'),
+ item('oll24','T corners','OLL',"r U R' U' r' F R F'",'Use a wide right move to orient the matching corner pattern.','For a case matching the generated diagram.'),
+ item('oll25','Bowtie','OLL',"F' r U R' U' r' F R",'Orient the matching bowtie pattern with a wide move.','Use the exact orientation shown in the preview.'),
+ item('oll44','P shape','OLL',"f R U R' U' f'",'Orient last-layer stickers with a wide front trigger.','When your pattern matches the before case.'),
+ item('oll33','T shape (alternative)','OLL',"R U R' U' R' F R F'",'Use a trigger combination to orient the matching last-layer pattern.','Match the upper face and side colors against the case.'),
+ item('pllUa','Ua perm','PLL',"R U' R U R U R U' R' U' R2",'Cycle three upper-layer edges, leaving corners fixed.','When only three upper edges need cycling.'),
+ item('pllUb','Ub perm','PLL',"R2 U R U R' U' R' U' R' U R'",'Cycle three upper edges in the opposite direction.','When the Ua cycle is the wrong direction.'),
+ item('pllH','H perm','PLL',"M2 U M2 U2 M2 U M2",'Swap opposite pairs of last-layer edges.','Use when corners match but opposite edge pairs are exchanged.'),
+ item('pllZ','Z perm','PLL',"M2 U M2 U M' U2 M2 U2 M' U2",'Swap adjacent pairs of last-layer edges.','Use when corners match and adjacent edges are swapped.'),
+ item('pllT','T perm','PLL',"R U R' U' R' F R2 U' R' U' R U R' F'",'Swap two last-layer corners and two last-layer edges.','Use when the side pattern matches the T case.'),
+ item('pllJb','Jb perm','PLL',"R U R' F' R U R' U' R' F R2 U' R'",'Exchange adjacent corner and edge pairs in the matching J case.','Align the solved block as indicated by the practice case.'),
+ item('pllY','Y perm','PLL',"F R U' R' U' R U R' F' R U R' U' R' F R F'",'Swap diagonal corners and an edge pair.','Use with all yellow stickers on top and the matching side pattern.'),
+ item('pllAa','Aa perm','PLL',"x R' U R' D2 R U' R' D2 R2 x'",'Cycle three corners without moving last-layer edges.','When only three corner positions need cycling.'),
+ item('rouxM','M slice practice','Roux',"M U M' U'",'Explore coordinated M-slice and U moves used during Roux last-six-edge work.','Practice slice control; not a full LSE solution.'),
+ item('rouxH','LSE edge exchange','Roux',"M2 U M2 U2 M2 U M2",'Exchange opposite upper edges using only M and U.','Use the prepared edge-only case to study the effect.'),
+ item('rouxC','Corner cycle practice','Roux',"R U R' U R U2 R'",'A corner orientation example used to develop understanding of CMLL patterns.','This is a practice example, not the complete CMLL library.'),
+ item('zzEO','Edge orientation trigger','ZZ',"F R U R' U' F'",'Explore how a front turn changes edge orientation and how triggers combine with it.','This drill illustrates edge orientation; it is not a full EOLine algorithm.'),
+ item('zzPLL','Last-layer edge cycle','ZZ',"M2 U M2 U2 M2 U M2",'A last-layer edge permutation compatible with a solved orientation.','Use after the rest of the cube is solved as in the case.'),
+ item('petrusBlock','Block-building trigger','Petrus',"R U R'",'Observe how local turns build or insert a small corner-edge block.','Use as a block-building drill, not a complete Petrus solution.')
+];
