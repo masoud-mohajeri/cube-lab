@@ -1,8 +1,6 @@
 <div align="center">
 
-🟩 🟨 🟥<br>
-🟦 ⬜ 🟧<br>
-🟧 🟩 🟦
+<img src="dist/favicon.svg" width="96" height="96" alt="Cube Lab">
 
 # Cube Lab · Interactive 3×3 Rubik’s Cube Trainer
 
@@ -16,7 +14,7 @@ Learn how to solve a Rubik’s Cube with animated 3D lessons, a step-by-step beg
 
 ## Try your first move
 
-Open **Learn → White cross → Middle edge → top**. Find the white edge outlined in gold and the upper-right slot outlined in violet. Press **Watch** to see the edge rise. Then press **Try** and use the **R** key to make the move yourself.
+Open **Learn → White cross → Middle edge → top**. Follow the gold Piece pointer to the white edge and the mint Goal pointer to the upper-right slot. Press **Watch** to see the edge rise. Then press **Try** and use the **R** key to make the move yourself.
 
 Look at the side sticker. Does it match the center below it? That second color tells you whether the edge belongs there.
 
@@ -41,7 +39,7 @@ Choose **Start guided solve** to carry one cube through all seven stages. The gu
 | 6 · Corner permutation | 🟨 Yellow | Each corner sits between its three matching centers. It can still be twisted. |
 | 7 · Corner orientation | 🟨 Yellow | Keep the front fixed and move between corners with U turns. Finish each trigger, then align the top. |
 
-For individual cases, clear **Use guided solve background** to isolate the moves. Enable **Dim others** to follow the highlighted pieces. The gallery unfolds the cube with U above F, D below F and L, F, R, B across the middle.
+For individual cases, clear **Use guided solve background** to isolate the moves. Enable **Dim others** to follow the highlighted pieces. Click a sticker to pin a blue marker to its piece. Orbit to see pieces hidden on the far side. The gallery unfolds the cube with U above F, D below F and L, F, R, B across the middle.
 
 ## Controls and cube notation
 

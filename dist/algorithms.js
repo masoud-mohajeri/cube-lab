@@ -33,7 +33,7 @@ export const library=[
  item('pllH','H perm','PLL',"M2 U M2 U2 M2 U M2",'Swap opposite pairs of last-layer edges.','Use when corners match but opposite edge pairs are exchanged.'),
  item('pllZ','Z perm','PLL',"M2 U M2 U M' U2 M2 U2 M' U2",'Swap adjacent pairs of last-layer edges.','Use when corners match and adjacent edges are swapped.'),
  item('pllT','T perm','PLL',"R U R' U' R' F R2 U' R' U' R U R' F'",'Swap two last-layer corners and two last-layer edges.','Use when the side pattern matches the T case.'),
- item('pllJb','Jb perm','PLL',"R U R' F' R U R' U' R' F R2 U' R'",'Exchange adjacent corner and edge pairs in the matching J case.','Align the solved block as indicated by the practice case.'),
+ item('pllJb','Jb perm','PLL',"R U R' F' R U R' U' R' F R2 U' R' U'",'Exchange adjacent corner and edge pairs in the matching J case.','Align the solved block as shown. Finish with U′ to line up the top row.'),
  item('pllY','Y perm','PLL',"F R U' R' U' R U R' F' R U R' U' R' F R F'",'Swap diagonal corners and an edge pair.','Use with all yellow stickers on top and the matching side pattern.'),
  item('pllAa','Aa perm','PLL',"x R' U R' D2 R U' R' D2 R2 x'",'Cycle three corners without moving last-layer edges.','When only three corner positions need cycling.'),
  item('rouxM','M slice practice','Roux',"M U M' U'",'Explore coordinated M-slice and U moves used during Roux last-six-edge work.','Practice slice control; not a full LSE solution.'),

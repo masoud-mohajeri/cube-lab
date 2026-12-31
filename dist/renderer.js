@@ -15,12 +15,91 @@ export class Renderer{
  draw(){if(!this.width||!this.height)return;const ctx=this.ctx,w=this.width,h=this.height,n=this.cube.n;ctx.clearRect(0,0,w,h);this.hit=[];
  const floor=this.project([0,-n/2-.2,0]);const scale=Math.min(w/(n*1.94),h/(n*1.78))*this.zoom;ctx.save();ctx.translate(floor[0],Math.min(h*.89,floor[1]+8));ctx.scale(1,.36);const grad=ctx.createRadialGradient(0,0,0,0,0,n*scale*.72);grad.addColorStop(0,'rgba(14,32,49,.24)');grad.addColorStop(.55,'rgba(14,32,49,.13)');grad.addColorStop(1,'rgba(14,32,49,0)');ctx.fillStyle=grad;ctx.beginPath();ctx.arc(0,0,n*scale*.72,0,2*Math.PI);ctx.fill();ctx.restore();
  const faces=[],dist=n*4.8;const spec=this.active?.spec,angle=this.active?.angle||0;const highlight=this.active?.spec||this.preview;
- for(const q of this.cube.pieces){const moved=spec?.includes(q.p);const rot=p=>moved?rotate(p,spec.axis,angle):p;const chosen=this.selected===q.id;const target=this.targets.includes(q.id),slot=this.slots.length&&this.slots.includes(slotOf(q));const focus=target||slot||(!this.dim||q.stickers.length===1)&&(this.focus==='all'||(this.focus==='corner'&&q.stickers.length===3)||(this.focus==='edge'&&q.stickers.length===2)||(this.focus==='center'&&q.stickers.length===1));for(const normal of Object.values(VECTORS)){const center=add(q.p,mul(normal,.476)),normalWorld=rot(normal),camN=this.camera(normalWorld),camP=this.camera(rot(center));if(camN[2]*(dist-camP[2])-camN[0]*camP[0]-camN[1]*camP[1]<.02)continue;const body=this.quad(center,normal,.476).map(p=>this.project(rot(p)));const st=q.stickers.find(s=>s.normal.every((x,i)=>x===normal[i]));const sticker=st?this.quad(add(q.p,mul(normal,.485)),normal,.405).map(p=>this.project(rot(p))):null;faces.push({body,sticker,st,q,normal,depth:camP[2],light:clamp(.82+.21*normalWorld[1]+.10*normalWorld[2]-.07*normalWorld[0],.57,1.08),target,slot,focus,chosen,highlight:this.track&&highlight?.includes(q.p)});}}
+ for(const q of this.cube.pieces){const moved=spec?.includes(q.p);const rot=p=>moved?rotate(p,spec.axis,angle):p;const chosen=this.selected===q.id;const target=this.targets.includes(q.id),slot=this.slots.length&&this.slots.includes(slotOf(q));const focus=chosen||target||slot||(!this.dim||q.stickers.length===1)&&(this.focus==='all'||(this.focus==='corner'&&q.stickers.length===3)||(this.focus==='edge'&&q.stickers.length===2)||(this.focus==='center'&&q.stickers.length===1));for(const normal of Object.values(VECTORS)){const center=add(q.p,mul(normal,.476)),normalWorld=rot(normal),camN=this.camera(normalWorld),camP=this.camera(rot(center));if(camN[2]*(dist-camP[2])-camN[0]*camP[0]-camN[1]*camP[1]<.02)continue;const body=this.quad(center,normal,.476).map(p=>this.project(rot(p)));const st=q.stickers.find(s=>s.normal.every((x,i)=>x===normal[i]));const sticker=st?this.quad(add(q.p,mul(normal,.485)),normal,.405).map(p=>this.project(rot(p))):null;faces.push({body,sticker,st,q,normal,depth:camP[2],light:clamp(.82+.21*normalWorld[1]+.10*normalWorld[2]-.07*normalWorld[0],.57,1.08),focus,highlight:this.track&&highlight?.includes(q.p)});}}
  const dark = document.body.classList.contains('dark');
  const bodyColor = dark ? '#ffffff' : '#273138';
  const seamColor = dark ? '#aeb6be' : '#10181c';
- faces.sort((a,b)=>a.depth-b.depth);for(const f of faces){polygon(ctx,f.body,.06);ctx.fillStyle=shade(bodyColor,f.light);ctx.fill();ctx.strokeStyle=f.slot?'#ba81ff':seamColor;ctx.lineWidth=f.slot?3:.8;ctx.stroke();if(f.sticker){polygon(ctx,f.sticker,.105);ctx.fillStyle=shade(COLORS[f.st.color],f.light*(f.focus?1:.49));ctx.fill();ctx.strokeStyle=f.target?'#ffbf18':f.chosen?'#f8fffe':f.highlight?'#32e1c5':'rgba(0,0,0,.18)';ctx.lineWidth=f.target?4:f.chosen?3.5:f.highlight?2.3:1.1;ctx.stroke();if(f.chosen){ctx.save();ctx.strokeStyle='#04bea2';ctx.lineWidth=1.5;ctx.stroke();ctx.restore();}this.hit.push({poly:f.sticker,q:f.q,normal:f.normal});}}
+ faces.sort((a,b)=>a.depth-b.depth);for(const f of faces){polygon(ctx,f.body,.06);ctx.fillStyle=shade(bodyColor,f.light);ctx.fill();ctx.strokeStyle=seamColor;ctx.lineWidth=.8;ctx.stroke();if(f.sticker){polygon(ctx,f.sticker,.105);ctx.fillStyle=shade(COLORS[f.st.color],f.light*(f.focus?1:.49));ctx.fill();ctx.strokeStyle=f.highlight?'#32e1c5':'rgba(0,0,0,.18)';ctx.lineWidth=f.highlight?2.3:1.1;ctx.stroke();this.hit.push({poly:f.sticker,q:f.q,normal:f.normal});}}
  if(this.track&&highlight&&!this.active)this.arrow(highlight);
+ if(this.selected||this.targets.length)this.drawPins();
+ if(highlight)this.moveBadge(highlight);
+ }
+ // Use the largest visible sticker so a pin follows the piece through turns
+ // without pointing through the cube when the piece moves behind it.
+ drawPins(){
+   const pins=new Map();
+   for(const {q,poly} of this.hit){
+     const selected=q.id===this.selected;
+     const piece=this.targets.includes(q.id);
+     const goal=!this.active&&this.slots.includes(slotOf(q));
+     if(!selected&&!piece&&!goal)continue;
+     const [a,b,c,d]=poly;
+     const area=Math.abs((a[0]-c[0])*(b[1]-d[1])-(a[1]-c[1])*(b[0]-d[0]));
+     if(area<30||area<=(pins.get(q.id)?.area??0))continue;
+     const x=(a[0]+b[0]+c[0]+d[0])/4, y=(a[1]+b[1]+c[1]+d[1])/4;
+     if(this.pick([x,y])?.q!==q)continue;
+     const color=selected?'#69d6ff':piece?'#ffcc55':'#55edc9';
+     const label=selected?'Picked':piece&&goal?'Here':piece?'Piece':'Goal';
+     pins.set(q.id,{area,x,y,color,label,selected});
+   }
+   const ctx=this.ctx,used=[];
+   ctx.save();
+   ctx.font='bold 12px system-ui';
+   ctx.textAlign='center';
+   ctx.textBaseline='middle';
+   ctx.lineCap='round';
+   for(const {x,y,color,label,selected} of [...pins.values()].sort((a,b)=>a.y-b.y)){
+     if(selected||this.targets.length===1){
+       const right=x>=this.width/2||this.width<400;
+       const edge=right?this.width-10:55;
+       const sign=right?-1:1;
+       const start=clamp(y+(y<this.height/2?-32:32),64,this.height-68);
+       const top=[0,-32,32,-64,64].map(offset=>start+offset).find(row=>
+         row>=60&&row<=this.height-60&&!used.some(p=>p.right===right&&Math.abs(p.top-row)<30)
+       )??start;
+       used.push({top,right});
+       const end=edge+sign*58;
+       ctx.beginPath();
+       ctx.moveTo(x,y);
+       ctx.lineTo(end+sign*12,top);
+       ctx.lineTo(end,top);
+       ctx.strokeStyle='#142936';
+       ctx.lineWidth=4;
+       ctx.stroke();
+       ctx.strokeStyle=color;
+       ctx.lineWidth=2;
+       ctx.stroke();
+       ctx.beginPath();
+       ctx.roundRect(Math.min(edge,end),top-12,58,24,8);
+       ctx.fillStyle='#142936';
+       ctx.fill();
+       ctx.fillStyle=color;
+       ctx.fillText(label,edge+sign*29,top);
+     }
+     ctx.beginPath();
+     ctx.arc(x,y,5,0,Math.PI*2);
+     ctx.fillStyle=color;
+     ctx.fill();
+     ctx.strokeStyle='#142936';
+     ctx.lineWidth=2.5;
+     ctx.stroke();
+   }
+   ctx.restore();
+ }
+ moveBadge(spec){
+   const ctx=this.ctx;
+   const half=spec.token.endsWith('2');
+   ctx.save();
+   ctx.beginPath();
+   ctx.roundRect(this.width-116,12,104,32,10);
+   ctx.fillStyle='#142936';
+   ctx.fill();
+   ctx.textAlign='center';
+   ctx.textBaseline='middle';
+   ctx.fillStyle=half?'#ffcc55':'#fff';
+   ctx.font='bold 16px monospace';
+   ctx.fillText(spec.token.replace("'",'′')+' · '+(half?'180°':'90°'),this.width-64,28);
+   ctx.restore();
  }
  arrow(s){const whole=s.layers.length===this.cube.n;if(!whole&&s.layers.length!==1)return;const axis=s.axis,aa=(axis+1)%3,bb=(axis+2)%3,h=(this.cube.n-1)/2,r=this.cube.n*.78,center=[0,0,0];center[axis]=whole?0:s.layers[0]+(s.layers[0]===0?0:Math.sign(s.layers[0])*.65);const dir=Math.sign(s.angle);let best=0,bestZ=-Infinity;
  for(let a=0;a<Math.PI*2;a+=Math.PI/12){let p=[...center];p[aa]=Math.cos(a)*r;p[bb]=Math.sin(a)*r;const proj=this.project(p);if(proj[2]>bestZ){bestZ=proj[2];best=a;}}

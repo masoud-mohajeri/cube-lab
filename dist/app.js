@@ -116,7 +116,7 @@ function updateCoach(){
  renderer.dim=$('dim').checked;
  $('hold').textContent=holdText(cube,frame.hold);
  $('target').textContent=transition?'White center U → D · Yellow center D → U':
-   'Gold '+sources.join(' · ')+' → Violet '+frame.slots.join(' · ');
+   'Piece '+sources.join(' · ')+' → Goal '+frame.slots.join(' · ');
  $('instruction').textContent=(whole?'↻ Whole cube · ':'')+frame.instruction;
  $('feedback').textContent=done?'✓ '+(transition?'Yellow up, white layer preserved':selected.title+' complete'):
    offPath?'Different move. Undo or restart with Try. Expected '+(seq[index]||'the final position')+'.':
@@ -129,11 +129,13 @@ function updateCoach(){
  $('watch').hidden=$('try').hidden=!seq.length;
  $('watch').textContent=transition?'Watch x2':'Watch';
  if(offPath){
+   renderer.preview=null;
    $('play').disabled=$('step').disabled=$('prev').disabled=true;
    const half=seq[index];
    if(!done&&half?.endsWith('2')){
      const last=history.at(-1);
      if(last?.[0]===half[0]&&cube.copy().turn(last).signature()===frames[index+1].signature()){
+       renderer.preview=moveSpec(last,cube.n);
        $('feedback').textContent='Repeat '+last+' to complete '+half+'.';
      }
    }
@@ -172,7 +174,7 @@ function updateColors(){
 }
 function updateNet(){const box=$('netGrid');box.replaceChildren();for(const f of ['U','L','F','R','B','D']){const d=document.createElement('div');d.className='netface';d.title=FACE_NAMES[f]+' ('+f+')';d.style.gridTemplateColumns='repeat('+cube.n+',1fr)';for(const c of cube.face(f)){const i=document.createElement('i');i.style.background=COLORS[c]||'#151f25';d.append(i);}box.append(d);}}
 function moveDescription(t){if(!t)return 'Choose a formula or make a manual turn.';let b=t.replace(/[2']/g,''),letter=b[0],name=FACE_NAMES[letter]||({M:'Middle slice',E:'Equatorial slice',S:'Standing slice',x:'Cube around X',y:'Cube around Y',z:'Cube around Z'})[letter];return name+(b.endsWith('w')?' two layers':'')+' · '+(t.endsWith('2')?'180° turn':t.endsWith("'")?'counterclockwise 90°':'clockwise 90°');}
-function updatePlayer(){const show=mode!=='practice'||quizAnswered;const visibleSeq=show?seq:[];const not=$('notation');not.replaceChildren();visibleSeq.forEach((t,i)=>{const b=document.createElement('button');b.className='token'+(i<index?' done':i===index?' current':'');b.textContent=t.replace("'",'′');b.title='Go to move '+(i+1);b.disabled=busy||playing;b.onclick=()=>seek(i);not.append(b);});$('playerTitle').textContent=!show?'Identify the pattern first':currentTitle()+(reverseFlag?' · inverse':'');$('stepCount').textContent=show?index+' / '+seq.length:'—';$('seek').max=Math.max(1,visibleSeq.length);$('seek').value=index;$('seek').disabled=busy||playing||!visibleSeq.length;$('play').textContent=playing?'Ⅱ Pause':index===seq.length&&seq.length?'▶ Replay':'▶ Play';$('play').disabled=!show||!seq.length||busy&&!playing;$('step').disabled=busy||playing||!show||index>=seq.length;$('prev').disabled=busy||playing||!show||index<=0;$('rewind').disabled=busy||playing||!show||!seq.length;$('loop').classList.toggle('on',loop);$('reverse').disabled=busy||playing||!show||!seq.length;const move=seq[index];$('moveExplanation').textContent=!show?'Examine the cube and select an answer.':seq.length?(index===seq.length?'Sequence complete.':('Move '+(index+1)+' of '+seq.length+' · '+moveDescription(move))):'Enter an algorithm or make manual moves.';
+function updatePlayer(){const show=mode!=='practice'||quizAnswered;const visibleSeq=show?seq:[];const not=$('notation');not.replaceChildren();visibleSeq.forEach((t,i)=>{const b=document.createElement('button');b.className='token'+(i<index?' done':i===index?' current':'');b.textContent=t.replace("'",'′');b.title='Go to move '+(i+1)+' · '+t+' · '+moveDescription(t);b.disabled=busy||playing;b.onclick=()=>seek(i);not.append(b);});$('playerTitle').textContent=!show?'Identify the pattern first':currentTitle()+(reverseFlag?' · inverse':'');$('stepCount').textContent=show?index+' / '+seq.length:'—';$('seek').max=Math.max(1,visibleSeq.length);$('seek').value=index;$('seek').disabled=busy||playing||!visibleSeq.length;$('play').textContent=playing?'Ⅱ Pause':index===seq.length&&seq.length?'▶ Replay':'▶ Play';$('play').disabled=!show||!seq.length||busy&&!playing;$('step').disabled=busy||playing||!show||index>=seq.length;$('prev').disabled=busy||playing||!show||index<=0;$('rewind').disabled=busy||playing||!show||!seq.length;$('loop').classList.toggle('on',loop);$('reverse').disabled=busy||playing||!show||!seq.length;const move=seq[index];$('moveExplanation').textContent=!show?'Examine the cube and select an answer.':seq.length?(index===seq.length?'Sequence complete.':('Move '+(index+1)+' of '+seq.length+' · '+move+' · '+moveDescription(move))):'Enter an algorithm or make manual moves.';
  renderer.preview=show&&move?moveSpec(move,cube.n):null;renderer.draw();}
 function updateStatus(){const solved=cube.isSolved();$('stateLabel').textContent=solved?'Solved':playing?'Playing':'Unsolved';$('moveCount').textContent=history.length;$('undo').disabled=busy||playing||!history.length||session&&history.length<=baseHistory.length;$('redo').disabled=busy||playing||!redo.length;for(const id of ['reset','scramble','quickCase','loadCase','runCustom','detailFormula'])if($(id))$(id).disabled=busy||playing||((id==='detailFormula'||id==='loadCase'||id==='quickCase')&&(!selected||mode==='practice'&&!quizAnswered));document.querySelectorAll('.facebtn,.mobile-face').forEach(b=>b.disabled=busy||playing||mode==='practice'&&!quizAnswered);document.querySelectorAll('.tab').forEach(b=>b.disabled=busy||playing);updateColors();if(mode==='practice'&&!quizAnswered){$('scramble').disabled=true;$('reset').disabled=true;}updateNet();updateCoach();}
 function sync(){updatePlayer();updateStatus();}
